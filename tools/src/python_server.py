@@ -44,7 +44,9 @@ async def run_python_code(
     if sandbox_id:
         sandbox = Sandbox.connect(sandbox_id, api_key=E2B_API_KEY)
     else:
-        sandbox = Sandbox(timeout=timeout, api_key=E2B_API_KEY)
+        # Convert timeout from seconds to milliseconds for E2B
+        timeout_ms = timeout * 1000
+        sandbox = Sandbox(timeout_ms=timeout_ms, api_key=E2B_API_KEY)
 
     execution = sandbox.run_code(code_block)
 
