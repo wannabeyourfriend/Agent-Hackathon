@@ -31,6 +31,7 @@ mcp = FastMCP("Think Tool")
 # Environment variables
 THINK_LLM_BASE_URL = os.environ.get("THINK_LLM_BASE_URL")
 THINK_LLM_MODEL_NAME = os.environ.get("THINK_LLM_MODEL_NAME")
+THINK_LLM_API_KEY = os.environ.get("THINK_LLM_API_KEY")
 
 # Think prompt template
 THINK_PROMPT = """You are a deterministic step-by-step solver for math, science, logic, and text analysis.
@@ -90,6 +91,10 @@ def think_with_llm(
 
     # Prepare headers
     headers = {"Content-Type": "application/json"}
+    
+    # Add API key if available
+    if THINK_LLM_API_KEY:
+        headers["Authorization"] = f"Bearer {THINK_LLM_API_KEY}"
 
     try:
         # Retry configuration
