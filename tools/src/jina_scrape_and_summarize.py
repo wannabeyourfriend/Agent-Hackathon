@@ -32,7 +32,7 @@ mcp = FastMCP("Web Scrape with LLM Summary")
 
 SUMMARY_LLM_BASE_URL = os.environ.get("SUMMARY_LLM_BASE_URL")
 SUMMARY_LLM_MODEL_NAME = os.environ.get("SUMMARY_LLM_MODEL_NAME")
-
+SUMMARY_LLM_API_KEY = os.environ.get("SUMMARY_LLM_API_KEY")
 
 @mcp.tool()
 def scrape_and_extract_info(
@@ -422,6 +422,10 @@ def extract_info_with_llm(
 
     # Prepare headers
     headers = {"Content-Type": "application/json"}
+    
+    # Add authorization if API key is available
+    if SUMMARY_LLM_API_KEY:
+        headers["Authorization"] = f"Bearer {SUMMARY_LLM_API_KEY}"
 
     try:
         # Retry configuration
