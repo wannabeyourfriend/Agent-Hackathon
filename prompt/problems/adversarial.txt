@@ -1,5 +1,3 @@
-tests = {
-    "adversarial": """Problem Description
 In the field of machine learning, deep neural networks (DNNs), particularly convolutional neural networks (CNNs), have achieved state-of-the-art performance in image classification tasks. However, these models are vulnerable to adversarial attacks, where imperceptible perturbations are added to input images, causing misclassification. This problem aims to investigate the effects of various adversarial attack methods on model performance and evaluate the effectiveness of different defense mechanisms. Solving this problem requires extensive literature review, understanding of attack and defense strategies, data acquisition, experimental analysis, and logical reasoning.
 
 # Specific Tasks for the Agent
@@ -46,5 +44,3 @@ Analyze the results to determine which defense method offers the best trade-off 
 Reason about why certain attacks are effective against specific models and how defenses mitigate them.
 
 Draw conclusions on practical implications for deploying robust models in real-world applications.
-"""
-}
